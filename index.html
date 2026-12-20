@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini Game</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      background: #111827;
+      color: #fff;
+    }
+    .card { text-align: center; }
+    button {
+      font-size: 20px;
+      padding: 18px 36px;
+      border: 0;
+      border-radius: 16px;
+      background: #2563eb;
+      color: #fff;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1 id="user">O‘yinchi</h1>
+    <p>Ball: <strong id="score">0</strong></p>
+    <button id="tapBtn">BOS!</button>
+  </div>
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.ready();
+    tg.expand();
+
+    const user = tg.initDataUnsafe?.user;
+    if (user?.first_name) {
+      document.getElementById("user").textContent = `Salom, ${user.first_name}!`;
+    }
+
+    let score = Number(localStorage.getItem("score") || 0);
+    const scoreEl = document.getElementById("score");
+    scoreEl.textContent = score;
+
+    document.getElementById("tapBtn").addEventListener("click", () => {
+      score += 1;
+      scoreEl.textContent = score;
+      localStorage.setItem("score", String(score));
+      tg.HapticFeedback?.impactOccurred("light");
+    });
+  </script>
+</body>
+</html>
